@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💍 Sheelu, Engagement Kab Hai?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff5f7 0%, #f0f9ff 100%);
+      color: #2d2d2d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      padding: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p.subtitle {
+      color: #6b7280;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 5px;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6584, #8b5cf6);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+    }
+
+    .bubble {
+      background: #fff7ed;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      border: 1px dashed #fcd34d;
+      margin: 1rem 0;
+    }
+
+    .points {
+      text-align: left;
+      margin-top: 1.5rem;
+      padding-left: 10px;
+    }
+
+    .points li {
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sheelu ji 💍 Engagement Kab Hai?</h1>
+    <p class="subtitle">Ab toh suspense khatam karo — hum log bhi ready ho rahe outfit aur mithai ke saath 😜</p>
+
+    <div class="bubble">“Sheelu, date bata do yaar... warna hum khud ek announce kar denge!” 🤭</div>
+
+    <button class="btn-primary" id="revealBtn">Batao na, jaldi! 💌</button>
+    <button class="btn-secondary" id="guessBtn">Theeka hai, hum guess karte 🔮</button>
+
+    <h2 style="margin-top: 2rem;">Why You Should Have an Engagement Party</h2>
+    <ul class="points">
+      <li>✨ <strong>Official team-up:</strong> Ab duo mode ON — memes, dreams & schemes!</li>
+      <li>🍬 <strong>Mithai economy boost:</strong> Society ki GDP badhti hai laddoo se!</li>
+      <li>👗 <strong>Outfit justification:</strong> “Naya kapda? Engagement hai bhai!”</li>
+      <li>🎶 <strong>Playlist pressure:</strong> Perfect Sangeet mix banana legit reason!</li>
+      <li>📸 <strong>Photo spam rights:</strong> Caption ready: “Two rings, infinite bling.”</li>
+      <li>🍾 <strong>Party + Drinks:</strong> Ek aur solid excuse milta hai raise-the-toast aur masti karne ka!</li>
+    </ul>
+
+    <footer>PS: Sheelu, date bataogi toh hum dhol + confetti ready karenge! 🥳</footer>
+  </div>
+
+  <script>
+    const revealBtn = document.getElementById('revealBtn');
+    const guessBtn = document.getElementById('guessBtn');
+
+    revealBtn.addEventListener('click', () => {
+      const lines = [
+        'Sheelu pls 🥺 — ek chhota sa spoiler de do! (DD/MM/YYYY bhi chalega 😌)',
+        'Hum RSVP ready rakh rahe. Tum bas date drop karo! 💌',
+        'Outfit + leave approvals pending hai! Jaldi bolo na 😉',
+      ];
+      alert(lines[Math.floor(Math.random() * lines.length)]);
+    });
+
+    function randomDateSoon() {
+      const start = new Date();
+      const end = new Date();
+      end.setMonth(end.getMonth() + 6);
+      const d = new Date(start.getTime() + Math.random() * (end - start));
+      return `${d.getDate().toString().padStart(2, '0')}/${(d.getMonth() + 1)
+        .toString()
+        .padStart(2, '0')}/${d.getFullYear()}`;
+    }
+
+    guessBtn.addEventListener('click', () => {
+      const guess = randomDateSoon();
+      alert(`Hum guess karte hain... ${guess}! Sahi bola kya? 😏`);
+    });
+  </script>
+</body>
+</html>
