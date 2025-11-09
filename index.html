@@ -3,145 +3,239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>💍 Sheelu, Engagement Kab Hai?</title>
+  <title>Sheelu, Engagement Kab Hai?</title>
   <style>
+    /* ============ RESET ============ */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
       margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #fff5f7 0%, #f0f9ff 100%);
-      color: #2d2d2d;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: #0f172a;
+      overflow-x: hidden;
+      background: #0b1020;
     }
 
-    .container {
-      background: white;
-      width: 100%;
-      max-width: 480px;
-      border-radius: 20px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-      padding: 24px;
-      text-align: center;
+    /* ============ ANIMATED RAINBOW BACKDROP ============ */
+    .bg {
+      position: fixed; inset: 0; z-index: -2;
+      background: conic-gradient(from 0deg, #ff5ea6, #ffb25e, #ffd85e, #76ff7a, #6df0ff, #7e7bff, #ff7af0, #ff5ea6);
+      filter: blur(60px) saturate(120%);
+      animation: spin 18s linear infinite;
+    }
+    .bg::after { /* subtle dark veil for elegance */
+      content: ""; position: absolute; inset: -10%;
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(255,255,255,.32), transparent 50%),
+                  radial-gradient(900px 600px at 80% 0%, rgba(255,255,255,.18), transparent 50%),
+                  rgba(10,12,20,.35);
+      mix-blend-mode: overlay; pointer-events: none;
+    }
+    @keyframes spin { to { transform: rotate(1turn); } }
+
+    /* Floating emoji confetti background layer */
+    .floaters { position: fixed; inset: 0; z-index: -1; pointer-events:none; }
+    .floater { position: absolute; font-size: clamp(20px, 6vw, 40px); opacity:.9; animation: float 8s ease-in-out infinite; filter: drop-shadow(0 6px 12px rgba(0,0,0,.2)); }
+    @keyframes float { 0%,100%{ transform: translateY(0) rotate(0) } 50% { transform: translateY(-22px) rotate(8deg) } }
+
+    /* ============ CARD ============ */
+    .wrap { min-height: 100%; display: grid; place-items: center; padding: 24px; }
+    .card {
+      width: min(720px, 92vw);
+      border-radius: 22px;
+      padding: 22px 18px 18px;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(16px) saturate(120%);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: 0 30px 80px rgba(0,0,0,.18);
+      position: relative; overflow: hidden;
     }
 
-    h1 {
-      font-size: 1.8rem;
-      margin-bottom: 0.5rem;
-    }
+    /* Shimmer header underline */
+    .shine { background: linear-gradient(90deg, rgba(255,255,255,.2), rgba(255,255,255,.7), rgba(255,255,255,.2)); height: 2px; width: 100%;
+      transform: translateX(-100%); animation: shine 2.2s ease-in-out 0.6s forwards; border-radius: 999px; }
+    @keyframes shine { to { transform: translateX(0) } }
 
-    p.subtitle {
-      color: #6b7280;
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
+    h1 { margin: 6px 8px 4px; font-weight: 800; line-height: 1.1; font-size: clamp(28px, 6vw, 44px); letter-spacing: .3px; }
+    .subtitle { margin: 6px 8px 14px; color: #334155; font-size: clamp(14px, 3.6vw, 16px); }
 
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      margin: 5px;
-      transition: 0.2s;
+    /* Action row */
+    .row { display: flex; gap: 10px; flex-wrap: wrap; padding: 8px; }
+    .btn {
+      appearance: none; border: 0; cursor: pointer; font-weight: 800; letter-spacing: .3px;
+      padding: 12px 16px; border-radius: 14px; position: relative; overflow: hidden;
+      transform: translateY(0); transition: transform .18s ease, box-shadow .18s ease;
     }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #ff6584, #8b5cf6);
-      color: white;
+    .btn.primary {
+      color: white; background: linear-gradient(135deg, #ff4db8 0%, #7c4dff 50%, #00d4ff 100%);
+      box-shadow: 0 12px 24px rgba(124,77,255,.35);
     }
+    .btn.secondary { background: rgba(255,255,255,.8); color: #0f172a; border: 1px solid rgba(15,23,42,.08); }
+    .btn:hover { transform: translateY(-2px) scale(1.02); }
+    .btn:active { transform: translateY(0) scale(.99); }
 
-    .btn-secondary {
-      background: #f3f4f6;
-      color: #374151;
+    /* Bouncy headline wobble */
+    .wobble { display:inline-block; animation: wobble 1.6s cubic-bezier(.36,.07,.19,.97) infinite; transform-origin: 50% 100%; }
+    @keyframes wobble { 0%{transform: rotate(0)} 20%{transform: rotate(-2.3deg)} 50%{transform: rotate(2.3deg)} 80%{transform: rotate(-1.2deg)} 100%{transform: rotate(0)} }
+
+    /* Bubble */
+    .bubble { margin: 10px 8px; padding: 12px 14px; border-radius: 14px; border: 1px dashed #f59e0b; background: #fff7ed; color: #7c2d12; font-size: 14px; }
+
+    /* Reasons list */
+    .blockTitle { margin: 18px 8px 6px; font-size: clamp(18px, 5vw, 22px); font-weight: 900; text-transform: none; letter-spacing:.2px; }
+    ul.points { list-style: none; padding: 6px 10px 12px; margin: 0; display: grid; gap: 10px; }
+    .pt {
+      display: grid; grid-template-columns: 36px 1fr; align-items: start; gap: 10px;
+      padding: 12px; border-radius: 14px;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(2,6,23,.06);
+      box-shadow: 0 10px 24px rgba(2,6,23,.04);
+      transform: translateY(14px); opacity: 0; animation: rise .7s ease forwards;  
     }
+    .pt:nth-child(2){animation-delay:.1s} .pt:nth-child(3){animation-delay:.18s} .pt:nth-child(4){animation-delay:.26s} .pt:nth-child(5){animation-delay:.34s} .pt:nth-child(6){animation-delay:.42s}
+    @keyframes rise { to { transform: translateY(0); opacity: 1; } }
+    .icon { font-size: 22px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.15)); }
+    .pt h3 { margin: 2px 0 4px; font-size: 15px; }
+    .pt p { margin: 0; color:#334155; font-size: 14px; }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
-    }
+    /* Footer note */
+    .foot { margin: 10px 8px 0; color:#475569; font-size: 12px; }
 
-    .bubble {
-      background: #fff7ed;
-      color: #92400e;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.9rem;
-      border: 1px dashed #fcd34d;
-      margin: 1rem 0;
-    }
+    /* Confetti canvas */
+    canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 9; }
 
-    .points {
-      text-align: left;
-      margin-top: 1.5rem;
-      padding-left: 10px;
-    }
-
-    .points li {
-      margin-bottom: 0.8rem;
-      font-size: 0.95rem;
-    }
-
-    footer {
-      margin-top: 1.5rem;
-      font-size: 0.75rem;
-      color: #6b7280;
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .bg { animation: none; }
+      .floater, .wobble, .pt { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Sheelu ji 💍 Engagement Kab Hai?</h1>
-    <p class="subtitle">Ab toh suspense khatam karo — hum log bhi ready ho rahe outfit aur mithai ke saath 😜</p>
+  <!-- animated rainbow background -->
+  <div class="bg" aria-hidden="true"></div>
 
-    <div class="bubble">“Sheelu, date bata do yaar... warna hum khud ek announce kar denge!” 🤭</div>
+  <!-- floating emoji layer -->
+  <div class="floaters" aria-hidden="true" id="floaters"></div>
 
-    <button class="btn-primary" id="revealBtn">Batao na, jaldi! 💌</button>
-    <button class="btn-secondary" id="guessBtn">Theeka hai, hum guess karte 🔮</button>
+  <div class="wrap">
+    <section class="card">
+      <h1><span class="wobble">Sheelu ji</span>, Engagement kab hai? 🥳</h1>
+      <div class="shine"></div>
+      <p class="subtitle">Suspense full filmy ho gaya! Thoda spoiler de do — hum log outfits press kar chuke 👗🕺</p>
 
-    <h2 style="margin-top: 2rem;">Why You Should Have an Engagement Party</h2>
-    <ul class="points">
-      <li>✨ <strong>Official team-up:</strong> Ab duo mode ON — memes, dreams & schemes!</li>
-      <li>🍬 <strong>Mithai economy boost:</strong> Society ki GDP badhti hai laddoo se!</li>
-      <li>👗 <strong>Outfit justification:</strong> “Naya kapda? Engagement hai bhai!”</li>
-      <li>🎶 <strong>Playlist pressure:</strong> Perfect Sangeet mix banana legit reason!</li>
-      <li>📸 <strong>Photo spam rights:</strong> Caption ready: “Two rings, infinite bling.”</li>
-      <li>🍾 <strong>Party + Drinks:</strong> Ek aur solid excuse milta hai raise-the-toast aur masti karne ka!</li>
-    </ul>
+      <div class="bubble">Hinglish: “Sheelu, date drop kar do yaar — warna hum Friday ko random tareekh announce kar denge.” 😜</div>
 
-    <footer>PS: Sheelu, date bataogi toh hum dhol + confetti ready karenge! 🥳</footer>
+      <div class="row">
+        <button class="btn primary" id="revealBtn">Batao na, jaldi! 💌</button>
+        <button class="btn secondary" id="guessBtn">Theek hai, hum guess karte 🔮</button>
+      </div>
+
+      <h2 class="blockTitle">Why You Should Have an Engagement Party</h2>
+      <ul class="points">
+        <li class="pt"><div class="icon">🎯</div><div><h3>Official team-up</h3><p>“It’s a match!” IRL — duo mode ON: memes, dreams & future schemes.</p></div></li>
+        <li class="pt"><div class="icon">🍬</div><div><h3>Mithai economy boost</h3><p>Laddoo circulation = society ki GDP up. Sab khush!</p></div></li>
+        <li class="pt"><div class="icon">👗</div><div><h3>Outfit justification</h3><p>“Naya kapda kyun?” — Engagement hai bhai! No further questions.</p></div></li>
+        <li class="pt"><div class="icon">🎶</div><div><h3>Playlist pressure</h3><p>Now we have a legit reason to craft that killer Sangeet playlist.</p></div></li>
+        <li class="pt"><div class="icon">📸</div><div><h3>Photo spam rights</h3><p>Caption ready: “Two rings, infinite bling.” Let the likes rain.</p></div></li>
+        <li class="pt"><div class="icon">🍾</div><div><h3>Party + Drinks</h3><p>Raise the toast, vibe high — ek aur mast excuse for dosti ki mehfil!</p></div></li>
+      </ul>
+
+      <p class="foot">PS: Date bataogi toh hum dhol + confetti live kar denge. Nahi toh rumours every Friday 😅</p>
+    </section>
   </div>
 
+  <canvas id="confetti"></canvas>
+
   <script>
+    // ===== Floating Emoji Spawner (party vibe) =====
+    const emojiSet = ['💍','🎉','🎊','💖','✨','🥳','🍾','🎈','💘','💫'];
+    const floaters = document.getElementById('floaters');
+    function spawnEmoji() {
+      const el = document.createElement('div');
+      el.className = 'floater';
+      el.textContent = emojiSet[Math.floor(Math.random()*emojiSet.length)];
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.top = Math.random()*100 + 'vh';
+      el.style.animationDuration = (6 + Math.random()*6) + 's';
+      el.style.transform = `translateY(${(Math.random()*20-10)}px)`;
+      floaters.appendChild(el);
+      // auto-remove to avoid DOM bloat
+      setTimeout(()=> el.remove(), 12000);
+    }
+    // spawn a few initially and then periodically
+    for(let i=0;i<12;i++) setTimeout(spawnEmoji, i*180);
+    setInterval(spawnEmoji, 1200);
+
+    // ===== Buttons behavior =====
     const revealBtn = document.getElementById('revealBtn');
     const guessBtn = document.getElementById('guessBtn');
 
     revealBtn.addEventListener('click', () => {
       const lines = [
-        'Sheelu pls 🥺 — ek chhota sa spoiler de do! (DD/MM/YYYY bhi chalega 😌)',
-        'Hum RSVP ready rakh rahe. Tum bas date drop karo! 💌',
-        'Outfit + leave approvals pending hai! Jaldi bolo na 😉',
+        'Sheelu pls 🥺 — ek chhota spoiler de do! (DM mein bhi chalega 😉)',
+        'RSVP + playlist ready hai. Bas date drop kar do! 💌',
+        'HR approval bhi pending hai — jaldi bolo na! 😄',
       ];
       alert(lines[Math.floor(Math.random() * lines.length)]);
+      confettiBurst(220);
     });
 
     function randomDateSoon() {
       const start = new Date();
-      const end = new Date();
-      end.setMonth(end.getMonth() + 6);
-      const d = new Date(start.getTime() + Math.random() * (end - start));
-      return `${d.getDate().toString().padStart(2, '0')}/${(d.getMonth() + 1)
-        .toString()
-        .padStart(2, '0')}/${d.getFullYear()}`;
+      const end = new Date(); end.setMonth(end.getMonth()+6);
+      const d = new Date(start.getTime() + Math.random()*(end-start));
+      const dd = String(d.getDate()).padStart(2,'0');
+      const mm = String(d.getMonth()+1).padStart(2,'0');
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
     }
 
     guessBtn.addEventListener('click', () => {
-      const guess = randomDateSoon();
-      alert(`Hum guess karte hain... ${guess}! Sahi bola kya? 😏`);
+      const g = randomDateSoon();
+      alert(`Hum guess karte hain... ${g}! Sahi bola kya? 😏`);
+      confettiBurst(160);
     });
+
+    // ===== Lightweight Canvas Confetti =====
+    const c = document.getElementById('confetti');
+    const ctx = c.getContext('2d');
+    function size(){ c.width = innerWidth; c.height = innerHeight; }
+    addEventListener('resize', size); size();
+    let pieces = [];
+    function confettiBurst(n=160){
+      const cx = c.width/2, cy = c.height/3;
+      for(let i=0;i<n;i++){
+        pieces.push({
+          x: cx + (Math.random()*120-60),
+          y: cy + (Math.random()*80-40),
+          vx: (Math.random()-0.5)*6,
+          vy: (Math.random()*-4-2),
+          g: 0.12 + Math.random()*0.06,
+          s: 3 + Math.random()*3,
+          a: Math.random()*Math.PI*2,
+          w: 0.05 + Math.random()*0.08,
+          h: Math.floor(Math.random()*360)
+        });
+      }
+      if(!raf) loop();
+    }
+    let raf=null;
+    function loop(){
+      raf = requestAnimationFrame(loop);
+      ctx.clearRect(0,0,c.width,c.height);
+      for(const p of pieces){
+        p.vy += p.g; p.x += p.vx; p.y += p.vy; p.a += p.w;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+        ctx.fillStyle = `hsl(${p.h} 90% 60%)`;
+        ctx.fillRect(-p.s, -p.s, p.s*2, p.s*2);
+        ctx.restore();
+      }
+      pieces = pieces.filter(p => p.y < c.height + 40);
+      if(!pieces.length){ cancelAnimationFrame(raf); raf=null; }
+    }
+
+    // Intro celebration on first load
+    setTimeout(()=> confettiBurst(200), 600);
   </script>
 </body>
 </html>
